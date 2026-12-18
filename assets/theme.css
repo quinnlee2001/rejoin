@@ -1,0 +1,93 @@
+/* 〈탈퇴한 파티원의 복귀 신청〉 사이트의 꼴(제작가이드 8-5 '작품마다의 꼴', 2026-12-19 아침 사이트 새 틀).
+   공통 틀 crack-site.css 다음에 ?v= 꼬리로 부른다. 자리와 차례는 건드리지 않는다.
+   방향: 미궁 도시 해넘이의 해 질 녘. 밤보라 하늘에서 노을로 물드는 바탕(옛 사이트 머리의 색, 공개준비 9.8), 노을 주황 강조, 길드 서류 종이, 접수 도장의 붉은색.
+   장식은 셋: ① 절 머리의 지는 해(반원과 지평선, CSS로 그림) ② 길드 양식 종이(역할의 양식 보기, 재등록 양식, 상태창 보기는 밤 장부)
+   ③ 접수 도장(인물 카드의 소속 꼬리표, 처음 인연 칸, '공개 예정' 단추를 둥근 붉은 도장 꼴로).
+   대비는 rejoin_site.py 끝에서 잰다(글자 4.5:1 이상). */
+:root{
+  --bg:#191329; --panel:#221a36; --panel2:#2c2343; --line:rgba(242,162,90,.24);
+  --text:#f6ead3; --muted:#c9b9a2; --accent:#f2a25a; --accent-ink:#1d1424; --accent2:#ee7f6f;
+  --paper:#f4e9d2; --paper-ink:#33241b; --paper-muted:#6b5640; --stamp:#b3261e;
+  --font-head:"Noto Serif KR","Noto Sans KR",serif;
+  --font-label:"Cinzel","Noto Serif KR",serif;
+  --label-track:.18em;
+  --radius:4px; --btn-radius:4px; --chip-radius:3px;
+  --frame:1px solid rgba(242,162,90,.32);
+  /* 위는 밤보라, 아래로 내려갈수록 노을이 번지는 하늘 + 아주 옅은 종이결 */
+  --bg-art:radial-gradient(ellipse 120% 60% at 50% 115%,rgba(242,153,74,.16),transparent 70%),
+           linear-gradient(180deg,rgba(29,23,48,0) 0,rgba(142,58,60,.10) 100%),
+           repeating-linear-gradient(0deg,rgba(255,255,255,.012) 0 1px,transparent 1px 3px);
+  --head-mark:"";
+}
+h1,h2,h3,h4,.brand,.hero .one,.pcard .nm b,.pm h3{font-weight:700}
+
+/* 머리 띠: 아래에 노을 한 줄 */
+.topbar{border-bottom:1px solid rgba(242,162,90,.35);box-shadow:0 1px 0 rgba(142,58,60,.6)}
+.brand small{font-family:var(--font-label)}
+
+/* ① 절 머리의 지는 해: 작은 반원 + 지평선 */
+.sec-head .idx{color:var(--accent2);display:inline-flex;align-items:center;gap:.55rem}
+.sec-head .idx::before{content:"";width:18px;height:9px;border-radius:18px 18px 0 0;background:linear-gradient(180deg,#f7c06b,#e0703f);
+  box-shadow:0 1px 0 0 var(--accent);flex:none}
+.sec-head{border-bottom:1px solid var(--line);padding-bottom:.9rem}
+.strip b{color:var(--accent)}
+.strip{border-color:var(--line)}
+
+/* 상자: 판 위에 노을색 윗줄 */
+.box,.fac,.stat{border:1px solid var(--line);background:linear-gradient(180deg,rgba(242,162,90,.05),transparent 40%),var(--panel)}
+.fac,.stat{border-top:3px solid var(--fc,var(--accent))}
+.filters button,.ptabs button{border-color:var(--line)}
+.ptabs button small{font-family:var(--font-label);letter-spacing:.12em}
+.pcard:hover .ph{border-color:var(--accent)}
+.hero figure,.place figure,.pcard .ph{box-shadow:0 10px 30px rgba(0,0,0,.35)}
+
+/* ③ 접수 도장: 소속 꼬리표, 처음 인연, 공개 예정 단추 */
+.tag{border:1.5px solid var(--accent2);color:var(--accent2);background:transparent;border-radius:3px;transform:rotate(-2deg);display:inline-block}
+.pm .bond{color:var(--accent2);font-weight:700}
+.play[aria-disabled="true"]{border:2px solid var(--accent2);color:var(--accent2);background:transparent;border-radius:999px;opacity:1;letter-spacing:.04em}
+.pm .chips span{background:transparent;border:1px solid var(--line);color:var(--accent)}
+
+/* ② 길드 양식 종이 */
+.role-card pre,.form{background:var(--paper);color:var(--paper-ink);border:1px solid #c9b38c;border-radius:2px;box-shadow:3px 4px 0 rgba(0,0,0,.35);
+  background-image:repeating-linear-gradient(180deg,transparent 0 1.6rem,rgba(107,86,64,.18) 1.6rem calc(1.6rem + 1px));line-height:1.6rem;font-family:"Noto Serif KR",serif}
+.form dt,.role-card pre .muted{color:var(--paper-muted)}
+.form h4{color:var(--stamp);font-family:var(--font-head);letter-spacing:.04em}
+.role-card .pic{background:radial-gradient(ellipse at 50% 125%,rgba(242,153,74,.45),transparent 65%),linear-gradient(180deg,#1d1730,#5a2c44);display:grid;place-items:center}
+.role-card .pic img{width:88px;height:88px;object-fit:contain}
+.code{background:#120d1d;border:1px solid var(--line);color:#f1e3c8}
+.manual>header .n{color:var(--accent2);font-family:var(--font-label)}
+
+/* 엔딩 그림 줄(이름 없이 그림만) */
+.endings{display:grid;grid-template-columns:repeat(9,1fr);gap:10px;margin:1.2rem 0 0;padding:0;list-style:none}
+.endings li{border-radius:var(--radius);overflow:hidden;border:var(--frame);aspect-ratio:1005/1490;background:var(--panel)}
+.endings img{width:100%;height:100%;object-fit:cover}
+@media (max-width:1000px){.endings{grid-template-columns:repeat(5,1fr)}}
+@media (max-width:640px){.endings{grid-template-columns:repeat(3,1fr)}.role-card .pic img{width:68px;height:68px}}
+
+/* 입장 절의 썸네일 */
+.enter .poster{width:min(270px,70%);margin:0 auto 1.4rem;border-radius:var(--radius);overflow:hidden;border:var(--frame);box-shadow:0 12px 34px rgba(0,0,0,.45)}
+.enter .poster img{width:100%;height:auto}
+
+/* 순위판 보기 */
+.rank{list-style:none;margin:0;padding:0;font-size:.95rem}
+.rank li{display:grid;grid-template-columns:2.4rem 1fr;gap:.6rem;padding:.45rem 0;border-bottom:1px dashed var(--line)}
+.rank b{font-family:var(--font-label);color:var(--accent)}
+.rank s{color:var(--muted)}
+.rank .low{color:var(--accent2)}
+
+/* 굽이 표 */
+.floors{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:0;padding:0;list-style:none}
+.floors li{background:var(--panel2);border:1px solid var(--line);border-radius:var(--radius);padding:.7rem .6rem;font-size:.86rem;line-height:1.5}
+.floors b{display:block;font-family:var(--font-head);color:var(--accent);font-size:1rem;margin-bottom:.2rem}
+.floors li:last-child{border-style:dashed}
+@media (max-width:900px){.floors{grid-template-columns:repeat(2,1fr)}}
+
+/* 심사 다섯 칸 */
+.steps5{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:0;padding:0;list-style:none;counter-reset:s}
+.steps5 li{background:var(--panel2);border:1px solid var(--line);border-radius:var(--radius);padding:.7rem .7rem;font-size:.88rem;line-height:1.5;counter-increment:s}
+.steps5 li::before{content:counter(s);display:block;font-family:var(--font-label);color:var(--accent2);font-size:.8rem}
+.steps5 b{display:block;font-family:var(--font-head);font-size:1rem}
+.stamps{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1rem}
+.stamps span{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;min-width:96px;padding:.5rem .8rem;border:2px solid var(--accent2);border-radius:999px;color:var(--accent2);font-size:.82rem;line-height:1.35;text-align:center;transform:rotate(-3deg)}
+.stamps span b{font-family:var(--font-head);font-size:1.05rem}
+@media (max-width:900px){.steps5{grid-template-columns:1fr 1fr}}

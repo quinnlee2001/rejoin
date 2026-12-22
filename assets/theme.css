@@ -39,7 +39,7 @@ h1,h2,h3,h4,.brand,.hero .one,.pcard .nm b,.pm h3{font-weight:700}
 .filters button,.ptabs button{border-color:var(--line)}
 .ptabs button small{font-family:var(--font-label);letter-spacing:.12em}
 .pcard:hover .ph{border-color:var(--accent)}
-.hero figure,.place figure,.pcard .ph{box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.hero figure,.pcard .ph{box-shadow:0 10px 30px rgba(0,0,0,.35)}
 
 /* ③ 접수 도장: 소속 꼬리표, 처음 인연, 공개 예정 단추 */
 .tag{border:1.5px solid var(--accent2);color:var(--accent2);background:transparent;border-radius:3px;transform:rotate(-2deg);display:inline-block}
@@ -58,11 +58,9 @@ h1,h2,h3,h4,.brand,.hero .one,.pcard .nm b,.pm h3{font-weight:700}
 .manual>header .n{color:var(--accent2);font-family:var(--font-label)}
 
 /* 엔딩 그림 줄(이름 없이 그림만) */
-.endings{display:grid;grid-template-columns:repeat(9,1fr);gap:10px;margin:1.2rem 0 0;padding:0;list-style:none}
-.endings li{border-radius:var(--radius);overflow:hidden;border:var(--frame);aspect-ratio:1005/1490;background:var(--panel)}
-.endings img{width:100%;height:100%;object-fit:cover}
-@media (max-width:1000px){.endings{grid-template-columns:repeat(5,1fr)}}
-@media (max-width:640px){.endings{grid-template-columns:repeat(3,1fr)}.role-card .pic img{width:68px;height:68px}}
+/* 2026-12-22: 엔딩 그림 갤러리와 장소 그림을 뺌(공용 글자 카드에 엔딩 이름이 있음, 장소 그림 취소). 장소 칸은 글만 한 칸 */
+.place{grid-template-columns:1fr;max-width:62rem}
+@media (max-width:640px){.role-card .pic img{width:68px;height:68px}}
 
 /* 입장 절의 썸네일 */
 .enter .poster{width:min(270px,70%);margin:0 auto 1.4rem;border-radius:var(--radius);overflow:hidden;border:var(--frame);box-shadow:0 12px 34px rgba(0,0,0,.45)}
